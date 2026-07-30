@@ -1,0 +1,4 @@
+import { readdir, readFile, writeFile } from "node:fs/promises";
+const root = new URL("../content/", import.meta.url), folders=["about","news","experience","achievements","projects","til"];
+const parse=raw=>{const[,front="",body=""]=raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)||[];return{...Object.fromEntries(front.split("\n").filter(Boolean).map(line=>{const[k,...v]=line.split(":");return[k.trim(),v.join(":").trim().replace(/^['"]|['"]$/g,"")]})),body:body.trim()}};
+const content={};for(const folder of folders){const dir=new URL(`${folder}/`,root);content[folder]=await Promise.all((await readdir(dir)).filter(f=>f.endsWith(".md")).sort().map(async f=>parse(await readFile(new URL(f,dir),"utf8"))))}await writeFile(new URL("../app/content.generated.ts",import.meta.url),`// Generated from content/*.md.\nexport const content = ${JSON.stringify(content,null,2)} as const;\n`);
