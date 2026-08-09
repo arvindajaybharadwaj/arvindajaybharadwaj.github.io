@@ -1,4 +1,5 @@
 ---
-title: MRD Scholarship
+title: MRD Scholarship (50% scholarship)
 ---
-Three-time recipient for ranking in the top 5% of the batch.
+
+Four-time recipient for ranking in the top 5% of the batch
