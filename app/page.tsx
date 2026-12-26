@@ -1,105 +1,81 @@
-"use client";
-import { Header, Footer, notes } from "./site";
+import { PageShell } from "./site";
 import { content } from "./content.generated";
-import Link from "next/link";
-import { useEffect, useState, type CSSProperties } from "react";
+import { Resources } from "./resources";
+import Image from "next/image";
+
 export default function Home() {
-    const [light, setLight] = useState(false);
-    useEffect(() => {
-        const frame = requestAnimationFrame(() =>
-            setLight(localStorage.getItem("arvind-theme") === "light"),
-        );
-        return () => cancelAnimationFrame(frame);
-    }, []);
-    const toggle = () =>
-        setLight((x) => {
-            localStorage.setItem("arvind-theme", x ? "dark" : "light");
-            return !x;
-        });
     const about = content.about[0];
     return (
-        <main className={light ? "site light" : "site"} id="top">
-            <div className="stars" aria-hidden="true">
-                {Array.from({ length: 48 }, (_, i) => (
-                    <i key={i} style={{ "--star": i } as CSSProperties} />
-                ))}
-            </div>
-            <Header light={light} toggle={toggle} />
-            <section className="hero wrap" id="about">
-                <div className="hero-copy">
-                    {/* <p className="section-label">About</p> */}
+        <PageShell>
+            <section className="hero wrap">
+                <div>
                     <h1>{about.title}</h1>
-                    <p className="intro">{about.body}</p>
+                    {about.body.split("\n\n").map(text => <p key={text}>{text}</p>)}
+                    <p className="education">{about.education}</p>
                     <div className="links">
+                        <a href="/Arvind_Ajay_Bharadwaj_CV.pdf">CV ↗</a>
+                        <a href="mailto:arvindajaybharadwaj23@gmail.com">Email ↗</a>
                         <a href="https://github.com/arvindajaybharadwaj">GitHub ↗</a>
-                        <a href="https://linkedin.com/in/arvind-ajay-bharadwaj">
-                            LinkedIn ↗
-                        </a>
-                        <a href="/arvind-resume-july-updated.pdf">Resume ↗</a>
+                        <a href="https://linkedin.com/in/arvind-ajay-bharadwaj">LinkedIn ↗</a>
                     </div>
                 </div>
-                <img
-                    className="hero-photo"
-                    src="/arvind.jpg"
-                    alt="Arvind Ajay Bharadwaj"
-                    width={848}
-                    height={1255}
-                />
+                <Image unoptimized priority className="hero-photo" src="/arvind.jpg"
+                    alt="Arvind Ajay Bharadwaj" width={848} height={1255} />
             </section>
-            <section className="wrap content-section">
-                <p className="section-label">News</p>
-                <div className="news">
-                    {content.news.slice(0, 5).map((item) => (
-                        <article key={item.body}>
-                            <time>{item.date}</time>
-                            <p>{item.body.replaceAll("**", "")}</p>
+            <section className="wrap section news">
+                <h2>News</h2>
+                {["Publications", "Awards", "Experience"].map(category => (
+                    <article key={category}>
+                        <h3>{category}</h3>
+                        <ul>
+                            {content.news.map(item =>
+                                "category" in item && item.category === category ? (
+                                    <li key={item.slug}>
+                                        {item.body}
+                                        {"date" in item && <time>{item.date}</time>}
+                                    </li>
+                                ) : null
+                            )}
+                        </ul>
+                    </article>
+                ))}
+            </section>
+            <section className="wrap section" id="publications">
+                <h2>Publications &amp; manuscripts</h2>
+                {content.publications.map(paper => {
+                    const [before, after] = paper.body.split(about.title);
+                    return (
+                        <article key={paper.slug}>
+                            <div className="meta">{paper.venue}
+                                <span className={paper.status === "Accepted" ? "accepted" : ""}>{paper.status}</span>
+                            </div>
+                            <h3>{paper.title}</h3>
+                            <p>{before}<strong>{about.title}</strong>{after}</p>
+                            <Resources slug={paper.slug} />
                         </article>
-                    ))}
-                </div>
+                    );
+                })}
             </section>
             <List title="Experience" items={content.experience} />
-            <List title="Achievements" items={content.achievements} />
-            <section className="wrap content-section">
-                <div className="title-row">
-                    <p className="section-label">Today I Learned</p>
-                    <Link href="/til">All notes →</Link>
-                </div>
-                <div className="notes">
-                    {notes.slice(0, 3).map((note) => (
-                        <article className="note" key={note.title}>
-                            <div className="note-meta">
-                                <time>{note.date}</time>
-                                <span>{note.time}</span>
-                            </div>
-                            <h2>{note.title}</h2>
-                            <p>{note.body}</p>
-                        </article>
-                    ))}
-                </div>
-            </section>
-            <Footer />
-        </main>
+            <List title="Achievements and Extracurriculars" items={content.achievements} />
+        </PageShell>
     );
 }
-function List({
-    title,
-    items,
-}: {
+
+function List({ title, items }: {
     title: string;
-    items: readonly { title?: string; date?: string; body: string }[];
+    items: readonly { title: string; date?: string; body: string }[];
 }) {
     return (
-        <section className="wrap content-section">
-            <p className="section-label">{title}</p>
-            <div className="vertical-list">
-                {items.map((item) => (
-                    <div key={item.title || item.body}>
-                        {item.date && <time>{item.date}</time>}
-                        <h2>{item.title}</h2>
-                        <p>{item.body}</p>
-                    </div>
-                ))}
-            </div>
+        <section className="wrap section">
+            <h2>{title}</h2>
+            {items.map(item => (
+                <article key={item.title}>
+                    {item.date && <div className="meta">{item.date}</div>}
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                </article>
+            ))}
         </section>
     );
 }

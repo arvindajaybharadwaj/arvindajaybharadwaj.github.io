@@ -1,5 +1,5 @@
 ---
-title: MRD Scholarship (50% scholarship)
+title: MRD Merit Scholarship
 ---
 
-Four-time recipient for ranking in the top 5% of the batch
+I received a 50% tuition waiver four times for ranking in the top 5% of my batch.

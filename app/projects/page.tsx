@@ -1,35 +1,32 @@
-"use client";
-import { PageShell, projects } from "../site";
+import { CollectionHeader, CollectionSection } from "../collection";
+import { PageShell } from "../site";
+import { content } from "../content.generated";
+import { Resources } from "../resources";
+
 export default function Projects() {
     return (
         <PageShell>
-            <section className="page-head wrap">
-                <h1>Projects</h1>
-                <p>
-                    I LOVE ML xD
-                </p>
-            </section>
-            <section className="wrap content-section">
-                <div className="project-grid">
-                    {projects.map((project, index) => (
-                        <a
-                            className="project-card"
-                            href={project.github || "https://github.com/arvindajaybharadwaj"}
-                            target="_blank"
-                            rel="noreferrer"
-                            key={project.title}
-                        >
-                            <span className="number">0{index + 1}</span>
-                            <div>
-                                <h2>{project.title}</h2>
-                                <p>{project.body}</p>
-                                <small>{project.tag}</small>
+            <CollectionHeader
+                title="Projects"
+                description="Research and coursework."
+            />
+            {["Research", "Other"].map(group => (
+                <CollectionSection key={group} title={group + " projects"}>
+                    {content.projects.filter(item => item.group === group).map(project => (
+                        <article key={project.slug}>
+                            <div className="meta">
+                                {project.tag}
+                                {"status" in project && <span>{project.status}</span>}
                             </div>
-                            <b>↗</b>
-                        </a>
+                            <h3>{project.title}</h3>
+                            {project.body.split("\n\n").map(paragraph => (
+                                <p key={paragraph}>{paragraph}</p>
+                            ))}
+                            <Resources slug={project.slug} />
+                        </article>
                     ))}
-                </div>
-            </section>
+                </CollectionSection>
+            ))}
         </PageShell>
     );
 }

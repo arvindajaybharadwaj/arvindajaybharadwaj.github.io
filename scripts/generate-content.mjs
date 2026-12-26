@@ -1,7 +1,7 @@
 import { copyFile, readdir, readFile, writeFile } from "node:fs/promises";
 
 const root = new URL("../content/", import.meta.url);
-const folders = ["about", "news", "experience", "achievements", "projects", "til"];
+const folders = ["about", "news", "experience", "achievements", "projects", "publications"];
 
 const parse = (raw) => {
   const [, front = "", body = ""] =

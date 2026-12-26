@@ -1,5 +1,5 @@
 ---
-title: Rubik’s Cube
+title: Competitive speedcubing
 ---
 
-Ranked 34th in India for 3×3 average · 7.69s avg of 5
+My 3×3 average of five is 7.69 seconds. I’ve won 12 medals, with four each in gold, silver and bronze.

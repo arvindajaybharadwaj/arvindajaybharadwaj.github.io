@@ -1,16 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { content } from "./content.generated";
-export const projects = content.projects;
-export type Note = {
-    slug: string;
-    title: string;
-    date: string;
-    time: string;
-    body: string;
-};
-export const notes = content.til as readonly Note[];
 export function Header({
     light,
     toggle,
@@ -20,12 +10,12 @@ export function Header({
 }) {
     return (
         <header className="nav wrap">
-            <Link className="wordmark" href="/">
+            <Link className="wordmark" href="/" aria-label="Arvind Ajay Bharadwaj home">
                 Arvind Ajay Bharadwaj
             </Link>
             <nav>
+                <Link href="/#publications">Publications</Link>
                 <Link href="/projects">Projects</Link>
-                <Link href="/til">TIL</Link>
                 <Link href="/art">Art</Link>
             </nav>
             <button
@@ -34,9 +24,19 @@ export function Header({
                 aria-label={`Switch to ${light ? "dark" : "light"} mode`}
                 title={`Switch to ${light ? "dark" : "light"} mode`}
             >
-                <span className="theme-icon" aria-hidden="true">
-                    {light ? "☾" : "☀︎"}
-                </span>
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                    {light ? (
+                        <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+                    ) : (
+                        <>
+                            <circle cx="12" cy="12" r="4.25" />
+                            <path d="M12 1.5V4 M12 20v2.5 M1.5 12H4 M20 12h2.5
+                                M4.5 4.5l1.8 1.8 M17.7 17.7l1.8 1.8
+                                M4.5 19.5l1.8-1.8 M17.7 6.3l1.8-1.8" />
+                        </>
+                    )}
+                </svg>
             </button>
         </header>
     );

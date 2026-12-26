@@ -1,5 +1,6 @@
 ---
-date: July 25th, 2026
+category: Experience
+date: Jul 2026
 ---
 
-Finished up the research internship at The Innovation Lab.
+I completed my research internship at The Innovation Lab.

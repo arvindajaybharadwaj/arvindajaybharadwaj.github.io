@@ -1,6 +1,7 @@
 ---
 title: Facial Expression Recognition via Transfer Learning
 tag: Python · PyTorch
-github: https://github.com/arvindajaybharadwaj
+group: Other
 ---
-Fine-tuned ResNet-18 on FER-2013, achieving approximately 70% validation accuracy using augmentation and regularization for noisy, imbalanced samples. Diagnosed per-class performance with confusion matrix analysis to identify failure modes and guide model refinement.
+
+Some expressions appear far more often than others in FER-2013, so overall accuracy can hide which expressions a model struggles to recognise. I fine-tuned ResNet-18 with data augmentation and regularisation, reaching about 70% validation accuracy. I used a confusion matrix to identify which pairs of expressions the model most often confused.

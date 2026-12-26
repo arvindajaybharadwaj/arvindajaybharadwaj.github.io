@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
     title: "Arvind Ajay Bharadwaj",
-    description: "Research, projects, blogs, and art by Arvind Ajay Bharadwaj.",
+    description: "Arvind Ajay Bharadwaj studies efficient inference, graph machine learning and generative models at PES University, Bengaluru.",
 };
 
 export default function RootLayout({

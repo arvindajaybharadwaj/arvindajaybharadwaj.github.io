@@ -1,3 +1,4 @@
+import { CollectionHeader, CollectionSection } from "../collection";
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { PageShell } from "../site";
@@ -21,11 +22,8 @@ export default async function Art() {
 
     return (
         <PageShell>
-            <section className="page-head wrap">
-                <h1>Art</h1>
-                <p>I like sketching, painting, and digital art :D</p>
-            </section>
-            <section className="wrap content-section">
+            <CollectionHeader title="Art" description="Sketches, paintings and digital work." />
+            <CollectionSection title="Gallery">
                 <div className="art-grid">
                     {artwork.map((file, index) => (
                         <figure className="art-piece" key={file}>
@@ -37,7 +35,7 @@ export default async function Art() {
                         </figure>
                     ))}
                 </div>
-            </section>
+            </CollectionSection>
         </PageShell>
     );
 }
